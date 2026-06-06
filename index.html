@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K. Sannidhi Upadhya — Graphic Designer & Video Editor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #E8001D;
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --off-white: #f0ebe0;
+    --gray: #888;
+    --dark-gray: #1a1a1a;
+    --mid-gray: #2a2a2a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--red); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    mix-blend-mode: difference;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 48px;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: -10px;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 22vw, 280px);
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.06);
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 11vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-name span { color: var(--red); }
+
+  .hero-tagline {
+    margin-top: 32px;
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    max-width: 480px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 64px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 40px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .hero-cta:hover {
+    background: #ff0020;
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll-hint {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-scroll-hint::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .hero-year {
+    position: absolute;
+    top: 50%;
+    right: 48px;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.2);
+    text-transform: uppercase;
+  }
+
+  .red-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--red);
+    transform-origin: left;
+    animation: scaleIn 1.2s 1s forwards;
+    transform: scaleX(0);
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--white);
+    color: var(--black);
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--red);
+  }
+
+  .about-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 88px);
+    line-height: 0.9;
+    color: var(--black);
+    margin-bottom: 32px;
+  }
+
+  .about-body {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 8px;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--black);
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s;
+    cursor: default;
+  }
+
+  .skill-item::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 100%;
+    width: 0;
+    background: var(--red);
+    z-index: 0;
+    transition: width 0.3s ease;
+  }
+
+  .skill-item:hover::after { width: 100%; }
+
+  .skill-item:hover { color: var(--white); }
+
+  .skill-item span, .skill-num { position: relative; z-index: 1; }
+
+  .skill-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    color: var(--red);
+    min-width: 24px;
+    transition: color 0.3s;
+  }
+
+  .skill-item:hover .skill-num { color: rgba(255,255,255,0.5); }
+
+  /* TOOLS */
+  .tools-strip {
+    background: var(--red);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    overflow: hidden;
+  }
+
+  .tools-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tools-marquee {
+    display: flex;
+    gap: 40px;
+    animation: marquee 18s linear infinite;
+    white-space: nowrap;
+  }
+
+  .tool-pill {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tool-pill .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    flex-shrink: 0;
+  }
+
+  /* SERVICES */
+  .services {
+    background: var(--black);
+    padding: 120px 48px;
+  }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 72px;
+  }
+
+  .services-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 96px);
+    line-height: 0.9;
+    color: var(--white);
+  }
+
+  .services-heading span { color: var(--red); }
+
+  .services-count {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .service-card {
+    background: var(--dark-gray);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    group: true;
+  }
+
+  .service-card:hover { background: var(--mid-gray); }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--red);
+    transition: height 0.4s ease;
+  }
+
+  .service-card:hover::before { height: 100%; }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    line-height: 1;
+    pointer-events: none;
+    transition: color 0.3s;
+  }
+
+  .service-card:hover .service-num { color: rgba(232,0,29,0.1); }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-size: 20px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .service-card:hover .service-icon {
+    border-color: var(--red);
+    background: rgba(232,0,29,0.1);
+  }
+
+  .service-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .service-desc {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* REVIEWS */
+  .reviews {
+    background: var(--off-white);
+    padding: 120px 48px;
+  }
+
+  .reviews-header {
+    margin-bottom: 64px;
+  }
+
+  .reviews-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 96px);
+    line-height: 0.9;
+    color: var(--black);
+  }
+
+  .reviews-heading span { color: var(--red); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .review-card {
+    background: var(--white);
+    padding: 40px 36px;
+    border-left: 3px solid var(--red);
+    position: relative;
+  }
+
+  .review-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+
+  .star {
+    color: var(--red);
+    font-size: 14px;
+  }
+
+  .review-text {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .review-text::before {
+    content: '\201C';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--red);
+    opacity: 0.3;
+    line-height: 0;
+    vertical-align: -20px;
+    margin-right: 4px;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  .reviewer-tag {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  /* APPROACH */
+  .approach {
+    background: var(--red);
+    padding: 100px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .approach-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 96px);
+    line-height: 0.9;
+    color: var(--white);
+  }
+
+  .approach-sub {
+    margin-top: 24px;
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+  }
+
+  .approach-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .approach-step {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(255,255,255,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 48px;
+  }
+
+  .step-content h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .step-content p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--black);
+    padding: 140px 48px 80px;
+    text-align: center;
+  }
+
+  .contact-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+  }
+
+  .contact-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    line-height: 0.85;
+    color: var(--white);
+    margin-bottom: 48px;
+  }
+
+  .contact-email {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 4px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .contact-email:hover { opacity: 1; }
+
+  .contact-cta {
+    display: inline-block;
+    margin-top: 48px;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 18px 52px;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .contact-cta:hover {
+    transform: translateY(-3px);
+    background: #ff0020;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark-gray);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-copy {
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .social-link {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .social-link:hover { color: var(--red); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--red) 0%, transparent 100%);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 80px 24px 48px; }
+    .about, .approach { grid-template-columns: 1fr; gap: 48px; padding: 80px 24px; }
+    .services { padding: 80px 24px; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .reviews { padding: 80px 24px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact { padding: 100px 24px 60px; }
+    footer { padding: 24px; flex-direction: column; gap: 16px; text-align: center; }
+    .tools-strip { padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">K. Sannidhi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text" aria-hidden="true">VISUAL</div>
+  <div class="hero-year" aria-hidden="true">2026 · Portfolio</div>
+
+  <div class="hero-eyebrow">Available for work · Hyderabad, India</div>
+  <h1 class="hero-name">K. Sannidhi<br><span>Upadhya</span></h1>
+  <p class="hero-tagline">Graphic Designer & Video Editor specializing in branding, social media creatives, and cinematic storytelling.</p>
+
+  <div class="hero-bottom">
+    <a href="#contact" class="hero-cta">Let's Work Together</a>
+    <span class="hero-scroll-hint">Scroll to explore</span>
+  </div>
+
+  <div class="red-line" aria-hidden="true"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">About Me</div>
+    <h2 class="about-heading">Visual<br>Storyteller</h2>
+    <p class="about-body">With a passion for visual storytelling and creative design, I help brands, creators, and businesses bring their ideas to life through impactful visuals. From cinematic video edits and engaging social media creatives to thumbnails, posters, and branding materials — I focus on designs that are modern, eye-catching, and result-driven.</p>
+  </div>
+
+  <div class="reveal" style="transition-delay: 0.15s;">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-item"><span class="skill-num">01</span><span>Thumbnail Designing</span></div>
+      <div class="skill-item"><span class="skill-num">02</span><span>Social Media Creatives</span></div>
+      <div class="skill-item"><span class="skill-num">03</span><span>Video Editing</span></div>
+      <div class="skill-item"><span class="skill-num">04</span><span>Wedding Posters & Videos</span></div>
+      <div class="skill-item"><span class="skill-num">05</span><span>Brand Identity Design</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS STRIP -->
+<div class="tools-strip" aria-label="Tools used">
+  <span class="tools-label">Tools</span>
+  <div class="tools-marquee" aria-hidden="true">
+    <div class="tool-pill"><span class="dot"></span>Adobe Photoshop</div>
+    <div class="tool-pill"><span class="dot"></span>Adobe Premiere Pro</div>
+    <div class="tool-pill"><span class="dot"></span>After Effects</div>
+    <div class="tool-pill"><span class="dot"></span>Illustrator</div>
+    <div class="tool-pill"><span class="dot"></span>Adobe Photoshop</div>
+    <div class="tool-pill"><span class="dot"></span>Adobe Premiere Pro</div>
+    <div class="tool-pill"><span class="dot"></span>After Effects</div>
+    <div class="tool-pill"><span class="dot"></span>Illustrator</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label" style="color: rgba(255,255,255,0.4);">What I Do</div>
+      <h2 class="services-heading">My<br><span>Services</span></h2>
+    </div>
+    <div class="services-count">04 Services</div>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num" aria-hidden="true">01</div>
+      <div class="service-icon" aria-hidden="true">🎨</div>
+      <h3 class="service-title">Social Media Creatives</h3>
+      <p class="service-desc">Creative social media designs crafted to capture attention, strengthen brand identity, and create engaging digital experiences across every platform.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num" aria-hidden="true">02</div>
+      <div class="service-icon" aria-hidden="true">▶</div>
+      <h3 class="service-title">YouTube Thumbnails</h3>
+      <p class="service-desc">Eye-catching thumbnails designed to boost clicks, increase engagement, and instantly grab viewers' attention with bold and impactful visuals.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num" aria-hidden="true">03</div>
+      <div class="service-icon" aria-hidden="true">🎬</div>
+      <h3 class="service-title">Video Editing</h3>
+      <p class="service-desc">Cinematic video edits from short films to wedding stories — bringing your narrative to life with precision, creativity, and emotional impact.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num" aria-hidden="true">04</div>
+      <div class="service-icon" aria-hidden="true">💍</div>
+      <h3 class="service-title">Wedding Posters & Videos</h3>
+      <p class="service-desc">Personalized wedding invitation videos, Haldi, Sangeet cards, posters, and complete event suites — making every moment unforgettable.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header reveal">
+    <div class="section-label" style="color: var(--red);">Client Reviews</div>
+    <h2 class="reviews-heading">What Clients<br><span>Say</span></h2>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars" aria-label="5 stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">Sannidhi did an absolutely excellent job designing my sister's entire wedding event suite. From the engagement invitation video to the posters, Haldi and Sangeet cards, and the final wedding video — he handled everything flawlessly. His incredible patience and passion for his work made it an absolute pleasure.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" aria-hidden="true">V</div>
+        <div>
+          <div class="reviewer-name">Vaishnavi</div>
+          <div class="reviewer-tag">Wedding Client</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay: 0.1s;">
+      <div class="review-stars" aria-label="5 stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">Working with Sannidhi for my YouTube thumbnails has been an amazing experience. Every thumbnail was designed with incredible creativity, attention to detail, and a perfect understanding of what grabs viewers' attention. His passion for design truly stands out.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" aria-hidden="true">B</div>
+        <div>
+          <div class="reviewer-name">Bharath</div>
+          <div class="reviewer-tag">YouTube Creator</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay: 0.15s;">
+      <div class="review-stars" aria-label="5 stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">Sannidhi designed my engagement and wedding videos, and he absolutely nailed them. He patiently incorporated all the changes we suggested and delivered an amazing output. Thank you for making our events even more special.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" aria-hidden="true">P</div>
+        <div>
+          <div class="reviewer-name">Pranavi</div>
+          <div class="reviewer-tag">Wedding Client</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay: 0.2s;">
+      <div class="review-stars" aria-label="4 stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span style="color:#ccc;">★</span>
+      </div>
+      <p class="review-text">Your editing work on my short film is easily some of your best work yet. Your dedication, talent, and calm approach made a huge difference. You really took the time to understand the vision and brought the story to life perfectly.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" aria-hidden="true">P</div>
+        <div>
+          <div class="reviewer-name">Praveen</div>
+          <div class="reviewer-tag">Short Film Director</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach">
+  <div class="reveal">
+    <h2 class="approach-heading">My<br>Design<br>Approach</h2>
+    <p class="approach-sub">Every project starts with understanding — and ends with impact.</p>
+  </div>
+
+  <div class="approach-steps reveal" style="transition-delay: 0.15s;">
+    <div class="approach-step">
+      <div class="step-num" aria-hidden="true">01</div>
+      <div class="step-content">
+        <h3>Research & Strategy</h3>
+        <p>I start by understanding the brand's vision, audience, and goals to create designs that truly connect and communicate effectively.</p>
+      </div>
+    </div>
+    <div class="approach-step">
+      <div class="step-num" aria-hidden="true">02</div>
+      <div class="step-content">
+        <h3>Concept & Creation</h3>
+        <p>From the brief I develop bold visual concepts that are modern, attention-grabbing, and tailored to the platform and purpose.</p>
+      </div>
+    </div>
+    <div class="approach-step">
+      <div class="step-num" aria-hidden="true">03</div>
+      <div class="step-content">
+        <h3>Collaboration & Revision</h3>
+        <p>I work closely with clients through every revision, ensuring smooth communication and delivering results that match your vision perfectly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="contact-eyebrow">Open for Projects · 2026</p>
+  <h2 class="contact-heading reveal">Let's Work<br>Together</h2>
+  <a href="mailto:sunnyvfxartist1@gmail.com" class="contact-email">sunnyvfxartist1@gmail.com</a><br>
+  <a href="mailto:sunnyvfxartist1@gmail.com" class="contact-cta">Get In Touch</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">K. Sannidhi Upadhya</div>
+  <div class="footer-copy">© 2026 · Graphic Designer & Video Editor</div>
+  <div class="social-links">
+    <a href="#" class="social-link">Instagram</a>
+    <a href="#" class="social-link">YouTube</a>
+    <a href="#" class="social-link">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
